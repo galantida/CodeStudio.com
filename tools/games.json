@@ -1,0 +1,10 @@
+{
+  "_comment": "Games shown on the site, in display order. appid = Steam app id, slug = image folder under docs/img/.",
+  "screenshots": 6,
+  "utm": "codestudio_site",
+  "games": [
+    { "appid": 5605870, "slug": "bsb" },
+    { "appid": 1691860, "slug": "vizzle" },
+    { "appid": 5233770, "slug": "blokstar" }
+  ]
+}
