@@ -175,7 +175,7 @@ def press_section(g, utm):
 {table}  </table>
   <div class="shots">
 {shots}  </div>
-  <p>Capsule art: <a href="img/{g['slug']}/capsule.jpg">header (920 × 430)</a>. Click any screenshot for full size.</p>
+  <p>Capsule art: <a href="img/{g['slug']}/capsule.jpg">header (920 × 430)</a>. Click any screenshot to enlarge.</p>
 
 """
 
