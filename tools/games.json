@@ -1,10 +1,10 @@
 {
-  "_comment": "Games shown on the site, in display order. appid = Steam app id, slug = image folder under docs/img/.",
+  "_comment": "Games shown on the site, in display order. appid = Steam app id, slug = image folder under docs/img/, youtube = optional trailer video id (the part after watch?v=) embedded in the press kit.",
   "screenshots": 6,
   "utm": "codestudio_site",
   "games": [
     { "appid": 5605870, "slug": "bsb" },
-    { "appid": 1691860, "slug": "vizzle" },
+    { "appid": 1691860, "slug": "vizzle", "youtube": "xehtzzwCDKo" },
     { "appid": 5233770, "slug": "blokstar" }
   ]
 }

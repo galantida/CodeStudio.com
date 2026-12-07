@@ -2,7 +2,7 @@
 
 Usage:  python tools/sync_steam.py          (from the repo root)
 
-Reads tools/games.json, pulls each game's public store data from Steam, downloads the
+Reads tools/games.json (optional "youtube" = trailer video id per game), pulls each game's public store data from Steam, downloads the
 header capsule and screenshots (resized to web JPGs in docs/img/<slug>/), and rewrites the
 generated blocks in docs/index.html and docs/press.html between the
 <!-- STEAM:...:BEGIN --> / <!-- STEAM:...:END --> markers. Everything outside the markers
@@ -128,6 +128,7 @@ def game_info(cfg, settings):
         "publisher": ", ".join(text(d) for d in a.get("publishers", [])),
         "videos": len(a.get("movies", [])),
         "url": f"https://store.steampowered.com/app/{appid}/",
+        "youtube": cfg.get("youtube", ""),
         "shots": shots,
         "capsule_size": capsule,
     }
@@ -155,15 +156,22 @@ def press_section(g, utm):
             ("Platforms", g["platforms"]), ("Genre", g["genres"]), ("Players", g["players"])]
     table = "".join(f"    <tr><td>{k}</td><td>{v}</td></tr>\n" for k, v in rows if v)
     table += f'    <tr><td>Steam</td><td><a href="{link}">{g["url"].replace("https://", "").rstrip("/")}</a></td></tr>\n'
-    if g["videos"]:
+    if g["youtube"]:
+        table += f'    <tr><td>Trailer</td><td><a href="https://www.youtube.com/watch?v={g["youtube"]}">Watch on YouTube</a></td></tr>\n'
+    elif g["videos"]:
         n = g["videos"]
         table += f'    <tr><td>Video</td><td><a href="{link}">{n} trailer{"s" if n > 1 else ""} on Steam</a></td></tr>\n'
     shots = "".join(
         f'    <a href="img/{g["slug"]}/{s}"><img src="img/{g["slug"]}/{s}" alt="{g["name"]} screenshot {i}" width="1280" height="720" loading="lazy"></a>\n'
         for i, s in enumerate(g["shots"], 1))
+    video = ""
+    if g["youtube"]:
+        video = (f'  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{g["youtube"]}" '
+                 f'title="{g["name"]} trailer" loading="lazy" allowfullscreen '
+                 f'allow="encrypted-media; picture-in-picture"></iframe></div>\n')
     return f"""  <h2 id="{g['slug']}">{g['name']}</h2>
   <p>{g['pitch']}</p>
-  <table class="facts">
+{video}  <table class="facts">
 {table}  </table>
   <div class="shots">
 {shots}  </div>
