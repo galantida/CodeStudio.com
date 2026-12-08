@@ -14,7 +14,7 @@ The domain is registered at GoDaddy; only the web DNS records point at GitHub.
 |---|---|
 | `index.html` | Mission line and game cards: button goes to Steam, rest of the card to the game page |
 | `<slug>.html` | One page per game (generated): pitch, Steam button, trailer, screenshots, fact sheet |
-| `about.html` | Mission and design principles, with test questions (send to people pitching ideas) |
+| `about.html` | Mission and design principles (send to people pitching ideas) |
 | `press.html` | Press kit: links to each game's fact sheet, studio facts |
 | `creators.html` | Streamer policy and key requests |
 | `contact.html` | Business email |

@@ -74,8 +74,6 @@ h3 { font-size: 20px; margin: 0 0 8px; }
 /* Principles */
 .principle { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 20px 22px; margin: 16px 0; }
 .principle p { margin: 6px 0; }
-.principle .test { color: var(--accent-2); font-style: italic; }
-.principle .example { color: var(--muted); font-size: 15px; }
 .mission { font-size: 22px; text-align: center; padding: 28px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 32px 0; }
 
 /* Fact sheet table */
