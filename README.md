@@ -12,9 +12,10 @@ The domain is registered at GoDaddy; only the web DNS records point at GitHub.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Mission line and games with Steam links |
+| `index.html` | Mission line and game cards: button goes to Steam, rest of the card to the game page |
+| `<slug>.html` | One page per game (generated): pitch, Steam button, trailer, screenshots, fact sheet |
 | `about.html` | Mission and design principles, with test questions (send to people pitching ideas) |
-| `press.html` | Press kit: fact sheets, assets |
+| `press.html` | Press kit: links to each game's fact sheet, studio facts |
 | `creators.html` | Streamer policy and key requests |
 | `contact.html` | Business email |
 | `CNAME` | Custom domain for GitHub Pages |
@@ -22,10 +23,10 @@ The domain is registered at GoDaddy; only the web DNS records point at GitHub.
 Items marked with the orange `todo` style still need real content.
 Steam links carry `utm_source` tags so Steamworks shows which visits came from this site.
 
-## Syncing with Steam
+## Building from Steam
 
-`python tools/sync_steam.py` pulls each game's pitch, release date, price, platforms, genres,
-player modes, capsule and screenshots from its Steam store page and rewrites only the blocks
-between `<!-- STEAM:...:BEGIN/END -->` markers in `docs/index.html` and `docs/press.html`.
-Edit the game list and order in `tools/games.json`. Add `"youtube": "<video id>"` to a game to embed its trailer in the press kit (Steam doesn't expose YouTube links, so this is set by hand). Requires Pillow (`pip install pillow`).
+`python tools/build.py` pulls each game's pitch, release date, price, platforms, genres,
+player modes, capsule and screenshots from its Steam store page, writes a page per game (`docs/<slug>.html`, header and footer copied from `index.html`),
+and rewrites only the blocks between `<!-- STEAM:...:BEGIN/END -->` markers in `docs/index.html` and `docs/press.html`.
+Edit the game list and order (left to right) in `tools/games.json`; `slug` is the page name and image folder. Add `"youtube": "<video id>"` to a game to embed its trailer on its game page (Steam doesn't expose YouTube links, so this is set by hand). Requires Pillow (`pip install pillow`).
 Steam is the source of truth: change text or images on Steam, run the script, review, push.

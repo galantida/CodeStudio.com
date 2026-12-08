@@ -1,10 +1,10 @@
 {
-  "_comment": "Games shown on the site, in display order. appid = Steam app id, slug = image folder under docs/img/, youtube = optional trailer video id (the part after watch?v=) embedded in the press kit.",
+  "_comment": "Games shown on the site, in display order (left to right on the home page). appid = Steam app id, slug = page name (docs/<slug>.html) and image folder (docs/img/<slug>/), youtube = optional trailer video id (the part after watch?v=) embedded on the game page.",
   "screenshots": 6,
   "utm": "codestudio_site",
   "games": [
-    { "appid": 5605870, "slug": "bsb" },
-    { "appid": 1691860, "slug": "vizzle", "youtube": "xehtzzwCDKo" },
-    { "appid": 5233770, "slug": "blokstar" }
+    { "appid": 5605870, "slug": "blok-stock-and-barrel" },
+    { "appid": 5233770, "slug": "blokstar-hero" },
+    { "appid": 1691860, "slug": "vizzle", "youtube": "xehtzzwCDKo" }
   ]
 }
