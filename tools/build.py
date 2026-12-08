@@ -230,11 +230,9 @@ def game_page(g, utm, header, footer):
 
 
 def link_rows(g, utm):
-    """Contact page: each game's store page and Steam community hub."""
+    """Contact page: each game's store page."""
     store = g["url"].replace("https://", "").rstrip("/")
-    hub = f"https://steamcommunity.com/app/{g['appid']}"
-    return (f'    <tr><td>{g["name"]} store page</td><td><a href="{g["url"]}?utm_source={utm}">{store}</a></td></tr>\n'
-            f'    <tr><td>{g["name"]} community hub</td><td><a href="{hub}">{hub.replace("https://", "")}</a></td></tr>\n')
+    return f'    <tr><td>{g["name"]} on Steam</td><td><a href="{g["url"]}?utm_source={utm}">{store}</a></td></tr>' + chr(10)
 
 
 def site_chrome():
