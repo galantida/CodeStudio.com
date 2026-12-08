@@ -130,6 +130,7 @@ def game_info(cfg, settings):
         "developer": ", ".join(text(d) for d in a.get("developers", [])),
         "publisher": ", ".join(text(d) for d in a.get("publishers", [])),
         "videos": len(a.get("movies", [])),
+        "appid": appid,
         "url": f"https://store.steampowered.com/app/{appid}/",
         "youtube": cfg.get("youtube", ""),
         "shots": shots,
@@ -207,6 +208,7 @@ def game_page(g, utm, header, footer):
       <h1>{g['name']}</h1>
       <p>{g['pitch']}</p>
       <a class="btn" href="{link}">{button}</a>
+      <p class="join">Questions, bugs or feedback? <a href="https://steamcommunity.com/groups/codestudio">Join Us on Steam</a></p>
     </div>
   </section>
 
@@ -225,6 +227,14 @@ def game_page(g, utm, header, footer):
 </body>
 </html>
 """
+
+
+def link_rows(g, utm):
+    """Contact page: each game's store page and Steam community hub."""
+    store = g["url"].replace("https://", "").rstrip("/")
+    hub = f"https://steamcommunity.com/app/{g['appid']}"
+    return (f'    <tr><td>{g["name"]} store page</td><td><a href="{g["url"]}?utm_source={utm}">{store}</a></td></tr>\n'
+            f'    <tr><td>{g["name"]} community hub</td><td><a href="{hub}">{hub.replace("https://", "")}</a></td></tr>\n')
 
 
 def site_chrome():
@@ -252,6 +262,7 @@ def main():
     replace_block(os.path.join(DOCS, "index.html"), "GAMES", "".join(card(g, utm) for g in games))
     replace_block(os.path.join(DOCS, "press.html"), "PRESS",
                   '  <section class="games">\n' + "".join(press_item(g) for g in games) + "  </section>\n")
+    replace_block(os.path.join(DOCS, "contact.html"), "LINKS", "".join(link_rows(g, utm) for g in games))
     header, footer = site_chrome()
     for g in games:
         write_if_changed(os.path.join(DOCS, f"{g['slug']}.html"), game_page(g, utm, header, footer))
