@@ -1,12 +1,7 @@
-"""Generate the Code Studio stamp logo and door mark.
+"""Drawing helpers for the Code Studio stamp logos: lettering, stamp frame, rendering.
 
-Usage:  python tools/make_logo.py          (from the repo root, Windows)
-
-Writes:
-  docs/img/logo-small.png  door stamp, 96 px (site header, shown at 40 px)
-  docs/img/favicon.png     door mark, 64 px (browser tab)
-
-The emblem stamps (press kit, NAS) come from make_emblems.py, which reuses this module.
+Not run directly. make_emblems.py and make_banner.py import it. The site header logo and favicon
+are the original plain-text CODE STUDIO images in docs/img, not generated here.
 
 Lettering is Rockwell Bold converted to outlines, so the SVG doesn't depend on installed fonts.
 PNGs are rendered with headless Edge and downscaled with Pillow. Needs fontTools and Pillow.
@@ -126,13 +121,6 @@ def stamp():
     )
 
 
-def mark():
-    return svg(
-        f'<circle cx="100" cy="100" r="96" fill="{BLUE}" stroke="{CREAM}" stroke-width="8"/>'
-        + door(62, 34, 70, 112, 40)
-    )
-
-
 def render(svg_text, path, sizes, out_dir=IMG):
     """Render SVG to a 1024 px transparent PNG with headless Edge, then save each size."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
@@ -158,12 +146,3 @@ def render(svg_text, path, sizes, out_dir=IMG):
         im = big if size == 1024 else big.resize((size, size), Image.LANCZOS)
         im.save(os.path.join(out_dir, name), optimize=True)
         print("  " + os.path.join(out_dir, name))
-
-
-def main():
-    render(stamp(), "logo", [("logo-small.png", 96)])
-    render(mark(), "mark", [("favicon.png", 64)])
-
-
-if __name__ == "__main__":
-    main()

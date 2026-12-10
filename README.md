@@ -33,7 +33,7 @@ Steam is the source of truth: change text or images on Steam, run the script, re
 
 ## Logo
 
-`python tools/make_logo.py` generates the site header logo (`docs/img/logo-small.png`) and `favicon.png` (door design).
+The site header logo (`docs/img/logo.png`) and `favicon.png` are the original plain-text CODE STUDIO images, not generated.
 `python tools/make_emblems.py` generates the four emblem stamps (joystick, gamepad, pixel heart, dice) in every size to
 `\\nas\CodeStudio\Company\Graphics\logo`, and copies the press-kit downloads to `docs/img/stamps/`.
-Colors, text and layout are at the top of `make_logo.py`. Lettering is Rockwell Bold converted to outlines.
+Colors, text and layout are at the top of `make_logo.py` (shared drawing helpers). Lettering is Rockwell Bold converted to outlines.
