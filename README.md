@@ -30,3 +30,10 @@ player modes, capsule and screenshots from its Steam store page, writes a page p
 and rewrites only the blocks between `<!-- STEAM:...:BEGIN/END -->` markers in `docs/index.html`, `docs/press.html` and `docs/contact.html`.
 Edit the game list and order (left to right) in `tools/games.json`; `slug` is the page name and image folder. Add `"youtube": "<video id>"` to a game to embed its trailer on its game page (Steam doesn't expose YouTube links, so this is set by hand). Requires Pillow (`pip install pillow`).
 Steam is the source of truth: change text or images on Steam, run the script, review, push.
+
+## Logo
+
+`python tools/make_logo.py` generates the site header logo (`docs/img/logo-small.png`) and `favicon.png` (door design).
+`python tools/make_emblems.py` generates the four emblem stamps (joystick, gamepad, pixel heart, dice) in every size to
+`\\nas\CodeStudio\Company\Graphics\logo`, and copies the press-kit downloads to `docs/img/stamps/`.
+Colors, text and layout are at the top of `make_logo.py`. Lettering is Rockwell Bold converted to outlines.
