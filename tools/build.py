@@ -216,7 +216,7 @@ def game_page(g, utm, header, footer):
 {shots}  </div>
 
   <h2 id="facts">Fact sheet</h2>
-  <p class="muted">Free to use in coverage, reviews and videos. Need something else? <a href="contact.html">Contact us.</a></p>
+  <p class="muted">Free to use in coverage, reviews and videos. Need something else? Email <a href="mailto:contact@codestudiocreation.com">contact@codestudiocreation.com</a>.</p>
   <table class="facts">
 {table}  </table>
   <p>Capsule art: <a href="img/{g['slug']}/capsule.jpg">header (920 × 430)</a>. Click any screenshot to enlarge.</p>
