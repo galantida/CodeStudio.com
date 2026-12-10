@@ -33,8 +33,6 @@ header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify
 nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
 nav a:first-child { margin-left: 0; }
 nav a:hover, nav a.active { color: var(--text); }
-nav a.join { color: var(--accent-2); font-weight: 600; }
-nav a.join:hover { color: #ffb27d; }
 
 /* Hero */
 .hero { padding: 72px 0 48px; text-align: center; }
