@@ -208,7 +208,7 @@ def game_page(g, utm, header, footer):
       <h1>{g['name']}</h1>
       <p>{g['pitch']}</p>
       <a class="btn" href="{link}">{button}</a>
-      <p class="join">Questions, bugs or ideas? <a href="https://steamcommunity.com/app/{g['appid']}/discussions/">Post on the {g['name']} discussion board</a></p>
+      <p class="join">Questions, bugs or ideas? <a href="https://steamcommunity.com/app/{g['appid']}/discussions/">{g['name']} discussion board</a></p>
     </div>
   </section>
 
