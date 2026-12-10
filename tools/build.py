@@ -235,6 +235,12 @@ def link_rows(g, utm):
     return f'    <tr><td>{g["name"]} on Steam</td><td><a href="{g["url"]}?utm_source={utm}">{store}</a></td></tr>' + chr(10)
 
 
+def discuss_item(g):
+    """Contact page: each game's Steam discussion board."""
+    return (f'    <li><a href="https://steamcommunity.com/app/{g["appid"]}/discussions/">'
+            f'{g["name"]} discussion board</a></li>\n')
+
+
 def site_chrome():
     """Header (with Games marked active) and footer, copied from index.html."""
     s = open(os.path.join(DOCS, "index.html"), encoding="utf-8").read()
@@ -261,6 +267,7 @@ def main():
     replace_block(os.path.join(DOCS, "press.html"), "PRESS",
                   '  <section class="games">\n' + "".join(press_item(g) for g in games) + "  </section>\n")
     replace_block(os.path.join(DOCS, "contact.html"), "LINKS", "".join(link_rows(g, utm) for g in games))
+    replace_block(os.path.join(DOCS, "contact.html"), "DISCUSS", "".join(discuss_item(g) for g in games))
     header, footer = site_chrome()
     for g in games:
         write_if_changed(os.path.join(DOCS, f"{g['slug']}.html"), game_page(g, utm, header, footer))
