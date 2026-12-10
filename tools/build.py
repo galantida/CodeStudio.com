@@ -140,12 +140,10 @@ def game_info(cfg, settings):
 
 def card(g, utm):
     """Home page card. The Steam button goes to Steam; anywhere else on the card opens the game page."""
-    status = "Wishlist now" if g["coming"] else "Out now"
     button = "Wishlist on Steam" if g["coming"] else "Buy on Steam"
     return f"""    <article class="card">
       <div class="art"><img src="img/{g['slug']}/capsule.jpg" alt="" width="920" height="430" loading="lazy"></div>
       <div class="body">
-        <div class="status">{status}</div>
         <h3><a class="stretch" href="{g['slug']}.html">{g['name']}</a></h3>
         <p>{g['pitch']}</p>
         <a class="btn" href="{g['url']}?utm_source={utm}">{button}</a>
@@ -166,7 +164,6 @@ def press_item(g):
 
 
 def game_page(g, utm, header, footer):
-    status = "Wishlist now" if g["coming"] else "Out now"
     button = "Wishlist on Steam" if g["coming"] else "Buy on Steam"
     link = f'{g["url"]}?utm_source={utm.replace("_site", "_game")}'
     rows = [("Developer", g["developer"]), ("Publisher", g["publisher"]), ("Release", g["release"]), ("Price", g["price"]),
@@ -204,7 +201,6 @@ def game_page(g, utm, header, footer):
   <section class="game-head">
     <img src="img/{g['slug']}/capsule.jpg" alt="{g['name']}" width="920" height="430">
     <div>
-      <div class="status">{status}</div>
       <h1>{g['name']}</h1>
       <p>{g['pitch']}</p>
       <a class="btn" href="{link}">{button}</a>

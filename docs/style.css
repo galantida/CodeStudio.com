@@ -55,7 +55,6 @@ h3 { font-size: 20px; margin: 0 0 8px; }
 .card h3 a.stretch::after { content: ""; position: absolute; inset: 0; } /* whole card links to the game page */
 .card .btn { position: relative; z-index: 1; } /* ...except the Steam button */
 .card .body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.card .status { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-2); }
 .card .body p { margin: 0; color: var(--muted); }
 .card .body .btn { margin-top: auto; align-self: flex-start; }
 
@@ -71,7 +70,6 @@ h3 { font-size: 20px; margin: 0 0 8px; }
 .game-head h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 4px 0 12px; }
 .game-head p { color: var(--muted); margin: 0 0 18px; }
 .game-head p.join { margin: 14px 0 0; font-size: 15px; }
-.game-head .status { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-2); }
 @media (max-width: 760px) { .game-head { grid-template-columns: minmax(0, 1fr); } }
 
 /* Principles */
